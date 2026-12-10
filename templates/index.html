@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block baslik %}Ana Sayfa | SubTrack{% endblock %}
+
+{% block icerik %}
+<section class="kahraman-bolumu" aria-labelledby="site-basligi">
+    <div class="kahraman-sol">
+        <div class="etiket-ust">
+            <span class="canli-nokta" aria-hidden="true"></span>
+            <span>DİJİTAL ABONELİK VE BULUT GİDER REHBERİ</span>
+        </div>
+
+        <h1 id="site-basligi">
+            Dijital <span class="alti-cizili-vurgu">Abonelik</span> ve Bulut Servisleri İçin Tek Merkezli Rehber
+        </h1>
+
+        <p class="tanitim-metni">
+            <strong>SubTrack</strong>; yazılım geliştirme, bulut depolama, medya ve üretkenlik aboneliklerini
+            öğrenci avantajları ve aylık plan detaylarıyla bir araya getirir. Tüm kayıtlar
+            <span class="alti-cizili-metin">SQLite veritabanı</span> ve
+            <span class="alti-cizili-metin">REST API mimarisi</span> üzerinden canlı sunulur.
+        </p>
+
+        <div class="hedef-kitle-kutusu">
+            <h2 class="alti-cizili-yan-baslik">Hedef Kitle</h2>
+            <p>
+                SubTrack, kullandıkları dijital abonelikleri, bulut servislerini ve öğrenci indirimli yazılım
+                paketlerini tek bir merkezden karşılaştırıp takip etmek isteyen üniversite öğrencileri ve genç
+                geliştiriciler için hazırlanmıştır.
+            </p>
+        </div>
+
+        <div class="eylem-dugmeleri">
+            <a href="{{ url_for('icerikler_sayfasi') }}" class="btn btn-birincil">
+                <span>Abonelikleri İncele</span>
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <a href="{{ url_for('ekle_sayfasi') }}" class="btn btn-ikincil">+ Yeni Abonelik Ekle</a>
+            <a href="{{ url_for('hakkinda_sayfasi') }}" class="alti-cizili-baglanti">Sistem Mimarisi</a>
+        </div>
+    </div>
+
+    <div class="kahraman-sag">
+        <div class="gorsel-vitrin">
+            <img
+                src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
+                alt="SubTrack dijital abonelik ve bulut gider gösterge paneli görseli"
+                class="kahraman-gorseli"
+            >
+        </div>
+
+        <div class="metrik-seridi">
+            <div class="istatistik-karti" aria-label="Veritabanındaki toplam içerik sayısı">
+                <span class="istatistik-sayi" id="toplam-icerik-sayisi">{{ icerik_sayisi }}</span>
+                <div class="istatistik-detay">
+                    <span class="istatistik-etiket">Kayıtlı Dijital Abonelik Planı</span>
+                    <span class="kaynak-etiketi">SQLite Veritabanı &amp; API Üzerinden Canlı Veri</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ozellik-izgara" aria-label="Platform yetenekleri">
+    <article class="ozellik-karti">
+        <div class="ozellik-ikon-kutusu" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 10H22M6 15H11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h3><span class="alti-cizili-altbaslik">Dinamik Abonelik Verisi</span></h3>
+        <p>Servis planları HTML içine sabit gömülmez; API katmanı ve SQLite veritabanı üzerinden canlı olarak okunur ve kalıcı biçimde saklanır.</p>
+    </article>
+
+    <article class="ozellik-karti">
+        <div class="ozellik-ikon-kutusu" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 20L16.35 16.35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h3><span class="alti-cizili-altbaslik">Anlık Servis Arama</span></h3>
+        <p>Yazdıkça çalışan, büyük/küçük harf ve kenar boşluğu duyarsız filtreleme motoruyla aradığınız dijital aboneliğe saniyeler içinde ulaşın.</p>
+    </article>
+
+    <article class="ozellik-karti">
+        <div class="ozellik-ikon-kutusu" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h3><span class="alti-cizili-altbaslik">Yeni Plan Kaydetme</span></h3>
+        <p>Kullandığınız veya öğrenci indirimi sunan yeni bulut ve yazılım aboneliklerini Ekle formuyla doğrudan veritabanına ekleyin.</p>
+    </article>
+</section>
+{% endblock %}

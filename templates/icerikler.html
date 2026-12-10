@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block baslik %}İçerikler | SubTrack{% endblock %}
+
+{% block icerik %}
+<section class="sayfa-ust-bant">
+    <div>
+        <span class="bolum-ust-etiket">DOĞRULANMIŞ SERVİS VE PLAN ENVANTERİ</span>
+        <h1>Dijital <span class="alti-cizili-vurgu">Abonelik Kataloğu</span></h1>
+        <p>Veritabanından canlı çekilen abonelik planlarını inceleyin veya servis adına göre anlık filtreleme yapın.</p>
+    </div>
+    <a href="{{ url_for('ekle_sayfasi') }}" class="btn btn-birincil">+ Yeni Abonelik Ekle</a>
+</section>
+
+<section class="arama-paneli" aria-label="İçerik arama ve filtreleme">
+    <div class="arama-satiri">
+        <div class="arama-girdi-grubu">
+            <label for="arama-kutusu" class="alan-etiketi">Servis Başlığına Göre Ara</label>
+            <div class="ikonlu-girdi-sarmal">
+                <svg class="girdi-ikonu" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+                    <path d="M20 20L16.4 16.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <input
+                    type="search"
+                    id="arama-kutusu"
+                    name="arama"
+                    class="metin-girdisi ikonlu-girdi"
+                    placeholder="Örn: Spotify, GitHub, iCloud, Vercel..."
+                    autocomplete="off"
+                >
+            </div>
+        </div>
+        <div class="arama-dugme-grubu">
+            <button type="button" id="temizle-btn" class="btn btn-ikincil">Temizle</button>
+        </div>
+    </div>
+
+    <div class="arama-bilgi-cubugu">
+        <p id="sonuc-sayaci" class="sonuc-sayaci" aria-live="polite">Abonelikler yükleniyor...</p>
+        <span class="filtre-ipucu">Filtre Kuralı: <span class="alti-cizili-metin">Yalnızca Kart Başlığı</span></span>
+    </div>
+</section>
+
+<div id="bos-sonuc-mesaji" class="bos-sonuc" role="status" hidden>
+    <img
+        src="{{ url_for('static', filename='img/empty-search.svg') }}"
+        alt="Eşleşen abonelik kaydı bulunamadı görseli"
+        class="bos-sonuc-gorseli"
+    >
+    <h2><span class="alti-cizili-altbaslik">Eşleşen Abonelik Bulunamadı</span></h2>
+    <p>Aradığınız ifadeyi başlığında barındıran bir dijital servis veya abonelik planı bulunamadı. Farklı bir servis adı deneyebilir veya <strong>Temizle</strong> düğmesiyle tüm kayıtları görüntüleyebilirsiniz.</p>
+</div>
+
+<section aria-label="Dijital abonelik kartları">
+    <div id="kart-listesi" class="kart-izgara"></div>
+</section>
+{% endblock %}

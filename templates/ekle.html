@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block baslik %}Yeni Abonelik Ekle | SubTrack{% endblock %}
+
+{% block icerik %}
+<section class="sayfa-ust-bant">
+    <div>
+        <span class="bolum-ust-etiket">VERİTABANI KAYIT MERKEZİ</span>
+        <h1>Yeni Dijital <span class="alti-cizili-vurgu">Abonelik Ekle</span></h1>
+        <p>Formdan gönderilen her abonelik planı API üzerinden doğrulanarak SQLite veritabanına kalıcı olarak kaydedilir.</p>
+    </div>
+    <a href="{{ url_for('icerikler_sayfasi') }}" class="alti-cizili-baglanti">Tüm Abonelikleri Gör &rarr;</a>
+</section>
+
+<section class="form-bolumu" aria-labelledby="form-alt-baslik">
+    <h2 id="form-alt-baslik" class="bolum-basligi">
+        <span class="alti-cizili-altbaslik">Abonelik Planı Tanımlama Formu</span>
+    </h2>
+
+    <div id="form-mesaji" class="form-mesaji" role="alert" hidden></div>
+
+    <form id="icerik-ekle-formu" class="ekle-formu" novalidate>
+        <div class="form-iki-sutun">
+            <div class="form-alani">
+                <label for="baslik-input" class="alan-etiketi">Başlık (Servis Adı) <span class="zorunlu-isaret">*</span></label>
+                <input
+                    type="text"
+                    id="baslik-input"
+                    name="baslik"
+                    class="metin-girdisi"
+                    maxlength="200"
+                    placeholder="Örn: Figma Professional"
+                >
+            </div>
+
+            <div class="form-alani">
+                <label for="bilgi-input" class="alan-etiketi">Kategori / Plan ve Ücret Bilgisi</label>
+                <input
+                    type="text"
+                    id="bilgi-input"
+                    name="bilgi"
+                    class="metin-girdisi"
+                    placeholder="Örn: Arayüz Tasarımı · Öğrenci Ücretsiz"
+                >
+            </div>
+        </div>
+
+        <div class="form-alani">
+            <label for="aciklama-input" class="alan-etiketi">Açıklama (Paket Kapsamı) <span class="zorunlu-isaret">*</span></label>
+            <textarea
+                id="aciklama-input"
+                name="aciklama"
+                class="metin-girdisi metin-alani"
+                rows="3"
+                placeholder="Aboneliğin sunduğu özellikleri, depolama/kullanım limitlerini veya öğrenci avantajını yazın..."
+            ></textarea>
+        </div>
+
+        <div class="form-eylem">
+            <button type="submit" id="kaydet-btn" class="btn btn-birincil">Veritabanına Kaydet</button>
+            <a href="{{ url_for('icerikler_sayfasi') }}" class="btn btn-ikincil">İçerikler Sayfasına Git</a>
+        </div>
+    </form>
+</section>
+
+<section class="son-kayitlar-bolumu" aria-labelledby="kayitli-liste-baslik">
+    <div class="bolum-ust-satir">
+        <h2 id="kayitli-liste-baslik" class="bolum-basligi">
+            <span class="alti-cizili-altbaslik">Kayıtlı Abonelikler</span> (<span id="ekle-sayac">0</span>)
+        </h2>
+    </div>
+    <div id="ekle-kart-listesi" class="kart-izgara"></div>
+</section>
+{% endblock %}

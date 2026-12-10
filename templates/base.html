@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block baslik %}SubTrack – Dijital Abonelik ve Bulut Gider Rehberi{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <a class="icerige-atla" href="#ana-icerik">Ana içeriğe atla</a>
+
+    <header class="ust-cubuk">
+        <div class="kapsayici ust-icerik">
+            <a href="{{ url_for('ana_sayfa') }}" class="marka-baglantisi">
+                <span class="marka-ikon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2.1"/>
+                        <path d="M3 10H21" stroke="#38BDF8" stroke-width="2.1"/>
+                        <path d="M7 15H11" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="marka-metin">Sub<span class="marka-alti-cizili">Track</span></span>
+            </a>
+
+            <nav class="ana-menu" aria-label="Ana menü">
+                <ul class="menu-listesi">
+                    <li>
+                        <a href="{{ url_for('ana_sayfa') }}"
+                           class="menu-baglantisi {% if aktif_sayfa == 'ana_sayfa' %}aktif{% endif %}"
+                           {% if aktif_sayfa == 'ana_sayfa' %}aria-current="page"{% endif %}>Ana Sayfa</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('icerikler_sayfasi') }}"
+                           class="menu-baglantisi {% if aktif_sayfa == 'icerikler' %}aktif{% endif %}"
+                           {% if aktif_sayfa == 'icerikler' %}aria-current="page"{% endif %}>İçerikler</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('ekle_sayfasi') }}"
+                           class="menu-baglantisi {% if aktif_sayfa == 'ekle' %}aktif{% endif %}"
+                           {% if aktif_sayfa == 'ekle' %}aria-current="page"{% endif %}>Ekle</a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('hakkinda_sayfasi') }}"
+                           class="menu-baglantisi {% if aktif_sayfa == 'hakkinda' %}aktif{% endif %}"
+                           {% if aktif_sayfa == 'hakkinda' %}aria-current="page"{% endif %}>Hakkında</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="ana-icerik" class="kapsayici ana-bolum">
+        {% block icerik %}{% endblock %}
+    </main>
+
+    <footer class="alt-bilgi">
+        <div class="kapsayici alt-icerik">
+            <p>
+                <strong>SubTrack</strong> &middot;
+                <span class="alti-cizili-metin">SQLite &amp; REST API</span> Destekli Dijital Abonelik ve Bulut Gider Rehberi
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
