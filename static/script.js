@@ -1,9 +1,9 @@
-/* SubTrack - On Yuz Dinamik Veri, Gorsel Abonelik Karti ve Arama Betigi (script.js) */
+/* SubTrack - On Yuz Dinamik Veri, 3D Abonelik Kartlari, Butce Hesaplayici ve Arama Betigi (script.js) */
 
 "use strict";
 
 let tumIcerikler = [];
-
+const seciliButceIdleri = new Set();
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**
@@ -20,13 +20,59 @@ function aramaMetniNormalizeEt(metin) {
 }
 
 /**
- * Abonelik kategorisine gore kart ust bandi icin uygun vektorel SVG ikonu uretir.
+ * Bilgi alanindan kategori adini, aylik sayisal tutari ve yillik maliyeti ayristirir.
+ */
+function abonelikBilgisiAyristir(bilgiMetni) {
+    const ham = String(bilgiMetni || "").trim() || "Dijital Abonelik";
+    const parcalar = ham.split("·").map((p) => p.trim()).filter(Boolean);
+    const kategori = parcalar[0] || "Dijital Abonelik";
+
+    const fiyatEslesme = ham.match(/(\d+)\s*(?:₺|TL|tl)/);
+    const norm = aramaMetniNormalizeEt(ham);
+    const ucretsizMi =
+        norm.includes("ücretsiz") ||
+        norm.includes("ucretsiz") ||
+        (fiyatEslesme && Number(fiyatEslesme[1]) === 0);
+
+    if (ucretsizMi) {
+        return {
+            kategori,
+            aylikTutar: 0,
+            fiyatRozeti: "ÜCRETSİZ",
+            yillikMetin: "Yıllık: 0 ₺ (Öğrenci Avantajı)",
+            ucretsizMi: true,
+        };
+    }
+
+    if (fiyatEslesme) {
+        const aylik = Number(fiyatEslesme[1]);
+        const yillik = (aylik * 12).toLocaleString("tr-TR");
+        return {
+            kategori,
+            aylikTutar: aylik,
+            fiyatRozeti: `${aylik} ₺ / ay`,
+            yillikMetin: `Yıllık Maliyet: ${yillik} ₺`,
+            ucretsizMi: false,
+        };
+    }
+
+    return {
+        kategori,
+        aylikTutar: 0,
+        fiyatRozeti: parcalar[1] || "Standart Plan",
+        yillikMetin: "Esnek Abonelik Planı",
+        ucretsizMi: false,
+    };
+}
+
+/**
+ * Abonelik kategorisine gore 3D kup icine uygun vektorel SVG ikonu uretir.
  */
 function kategoriIkonuOlustur(bilgiMetni) {
     const norm = aramaMetniNormalizeEt(bilgiMetni);
     const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("width", "20");
-    svg.setAttribute("height", "20");
+    svg.setAttribute("width", "21");
+    svg.setAttribute("height", "21");
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("fill", "none");
     svg.setAttribute("aria-hidden", "true");
@@ -54,56 +100,67 @@ function kategoriIkonuOlustur(bilgiMetni) {
 }
 
 /**
- * Kart ust gorsel bandindaki dekoratif geometrik deseni uretir.
+ * Butce hesaplayici panelindeki secili servis, aylik ve yillik toplam degerlerini gunceller.
  */
-function dekoratifDesenOlustur() {
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("class", "kart-gorsel-desen");
-    svg.setAttribute("viewBox", "0 0 130 110");
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("aria-hidden", "true");
+function butcePanosunuGuncelle() {
+    const adetEl = document.getElementById("butce-secili-adet");
+    const aylikEl = document.getElementById("butce-aylik-tutar");
+    const yillikEl = document.getElementById("butce-yillik-tutar");
 
-    const c1 = document.createElementNS(SVG_NS, "circle");
-    c1.setAttribute("cx", "95");
-    c1.setAttribute("cy", "25");
-    c1.setAttribute("r", "42");
-    c1.setAttribute("stroke", "#FFFFFF");
-    c1.setAttribute("stroke-width", "1.5");
+    if (!adetEl || !aylikEl || !yillikEl) {
+        return;
+    }
 
-    const c2 = document.createElementNS(SVG_NS, "circle");
-    c2.setAttribute("cx", "95");
-    c2.setAttribute("cy", "25");
-    c2.setAttribute("r", "22");
-    c2.setAttribute("stroke", "#38BDF8");
-    c2.setAttribute("stroke-width", "1.5");
+    let seciliAdet = 0;
+    let toplamAylik = 0;
 
-    svg.appendChild(c1);
-    svg.appendChild(c2);
-    return svg;
+    tumIcerikler.forEach((kayit) => {
+        if (seciliButceIdleri.has(kayit.id)) {
+            seciliAdet += 1;
+            const analiz = abonelikBilgisiAyristir(kayit.bilgi);
+            toplamAylik += analiz.aylikTutar;
+        }
+    });
+
+    adetEl.textContent = String(seciliAdet);
+    aylikEl.textContent = `${toplamAylik.toLocaleString("tr-TR")} ₺`;
+    yillikEl.textContent = `${(toplamAylik * 12).toLocaleString("tr-TR")} ₺`;
 }
 
 /**
- * Tek bir abonelik kaydindan gorsel baslikli, alti cizili tipografili kart dugumu uretir.
+ * Tek bir abonelik kaydindan 3D derinlikli, fiyat ve butce etkilesimli kart uretir.
  */
-function kartElemaniOlustur(kayit) {
+function kartElemaniOlustur(kayit, secenekler = { butceDugmesiGoster: true }) {
+    const analiz = abonelikBilgisiAyristir(kayit.bilgi);
+    const seciliMi = kayit.id && seciliButceIdleri.has(kayit.id);
+
     const kart = document.createElement("article");
-    kart.className = "icerik-karti";
+    kart.className = seciliMi ? "icerik-karti butcede-secili" : "icerik-karti";
 
-    // Ust Gorsel Bant
-    const gorselBant = document.createElement("div");
-    gorselBant.className = "kart-gorsel-bant";
+    // Ust 3DBaslik Alani
+    const ustAlan = document.createElement("div");
+    ustAlan.className = "kart-ust-3d";
 
-    const ikonRozet = document.createElement("span");
-    ikonRozet.className = "kart-ikon-rozet";
-    ikonRozet.appendChild(kategoriIkonuOlustur(kayit.bilgi));
+    const solGrup = document.createElement("div");
+    solGrup.className = "kart-kategori-sol";
 
-    const etiket = document.createElement("span");
-    etiket.className = "kart-etiket";
-    etiket.textContent = kayit.bilgi || "Dijital Abonelik · Standart Plan";
+    const kupIkon = document.createElement("span");
+    kupIkon.className = "kart-3d-kup";
+    kupIkon.appendChild(kategoriIkonuOlustur(kayit.bilgi));
 
-    gorselBant.appendChild(ikonRozet);
-    gorselBant.appendChild(etiket);
-    gorselBant.appendChild(dekoratifDesenOlustur());
+    const kategoriYazi = document.createElement("span");
+    kategoriYazi.className = "kart-kategori-metin";
+    kategoriYazi.textContent = analiz.kategori;
+
+    solGrup.appendChild(kupIkon);
+    solGrup.appendChild(kategoriYazi);
+
+    const fiyatRozeti = document.createElement("span");
+    fiyatRozeti.className = analiz.ucretsizMi ? "fiyat-rozeti ucretsiz" : "fiyat-rozeti";
+    fiyatRozeti.textContent = analiz.fiyatRozeti;
+
+    ustAlan.appendChild(solGrup);
+    ustAlan.appendChild(fiyatRozeti);
 
     // Kart Govdesi
     const govde = document.createElement("div");
@@ -120,21 +177,37 @@ function kartElemaniOlustur(kayit) {
     govde.appendChild(baslik);
     govde.appendChild(aciklama);
 
-    // Alt Bilgi Seridi
+    // Alt Bilgi ve Butce Etkilesim Seridi
     const altSerit = document.createElement("div");
     altSerit.className = "kart-alt-serit";
 
-    const dogrulama = document.createElement("span");
-    dogrulama.className = "kart-dogrulama";
-    dogrulama.textContent = "Doğrulanmış Abonelik Planı";
+    const yillikBilgi = document.createElement("span");
+    yillikBilgi.className = "yillik-bilgi";
+    yillikBilgi.textContent = analiz.yillikMetin;
+    altSerit.appendChild(yillikBilgi);
 
-    const kayitNo = document.createElement("span");
-    kayitNo.textContent = kayit.id ? `Kayıt #${kayit.id}` : "SQLite Kaydı";
+    if (secenekler.butceDugmesiGoster && kayit.id) {
+        const butceDugme = document.createElement("button");
+        butceDugme.type = "button";
+        butceDugme.className = seciliMi ? "butce-sec-dugme aktif" : "butce-sec-dugme";
+        butceDugme.textContent = seciliMi ? "✓ Bütçede" : "+ Bütçeme Ekle";
+        butceDugme.addEventListener("click", () => {
+            if (seciliButceIdleri.has(kayit.id)) {
+                seciliButceIdleri.delete(kayit.id);
+            } else {
+                seciliButceIdleri.add(kayit.id);
+            }
+            butcePanosunuGuncelle();
+            basligaGoreFiltrele();
+        });
+        altSerit.appendChild(butceDugme);
+    } else {
+        const kayitEtiketi = document.createElement("span");
+        kayitEtiketi.textContent = kayit.id ? `Kayıt #${kayit.id}` : "Canlı Önizleme";
+        altSerit.appendChild(kayitEtiketi);
+    }
 
-    altSerit.appendChild(dogrulama);
-    altSerit.appendChild(kayitNo);
-
-    kart.appendChild(gorselBant);
+    kart.appendChild(ustAlan);
     kart.appendChild(govde);
     kart.appendChild(altSerit);
 
@@ -144,11 +217,11 @@ function kartElemaniOlustur(kayit) {
 /**
  * Verilen kayit dizisini hedef kapsayiciya kartlar halinde cizer.
  */
-function kartlariCiz(kapsayici, kayitlar) {
+function kartlariCiz(kapsayici, kayitlar, butceDugmesiGoster = true) {
     kapsayici.innerHTML = "";
     const parca = document.createDocumentFragment();
     kayitlar.forEach((kayit) => {
-        parca.appendChild(kartElemaniOlustur(kayit));
+        parca.appendChild(kartElemaniOlustur(kayit, { butceDugmesiGoster }));
     });
     kapsayici.appendChild(parca);
 }
@@ -175,13 +248,13 @@ function basligaGoreFiltrele() {
                   aramaMetniNormalizeEt(kayit.baslik).includes(arananIfade)
               );
 
-    kartlariCiz(kartListesi, eslesenKayitlar);
+    kartlariCiz(kartListesi, eslesenKayitlar, true);
     sonucSayaci.textContent = `Eşleşen içerik sayısı: ${eslesenKayitlar.length}`;
     bosSonucMesaji.hidden = eslesenKayitlar.length > 0;
 }
 
 /**
- * Icerikler sayfasi acildiginda API'den verileri bir kez ceker ve olay dinleyicilerini kurar.
+ * Icerikler sayfasi acildiginda API'den verileri bir kez ceker, arama ve butce dinleyicilerini kurar.
  */
 async function iceriklerSayfasiniBaslat() {
     const kartListesi = document.getElementById("kart-listesi");
@@ -203,6 +276,14 @@ async function iceriklerSayfasiniBaslat() {
             throw new Error("İçerikler sunucudan alınamadı.");
         }
         tumIcerikler = await yanit.json();
+
+        // Baslangicta ornek olarak ilk iki ogrenci planini butce simulatorunde secili goster
+        if (seciliButceIdleri.size === 0 && tumIcerikler.length >= 2) {
+            seciliButceIdleri.add(tumIcerikler[0].id);
+            seciliButceIdleri.add(tumIcerikler[2] ? tumIcerikler[2].id : tumIcerikler[1].id);
+        }
+
+        butcePanosunuGuncelle();
         basligaGoreFiltrele();
     } catch (hata) {
         sonucSayaci.textContent = "İçerikler yüklenirken bir hata oluştu.";
@@ -218,6 +299,33 @@ async function iceriklerSayfasiniBaslat() {
         basligaGoreFiltrele();
         aramaKutusu.focus();
     });
+
+    document.querySelectorAll(".hizli-arama-cips").forEach((cips) => {
+        cips.addEventListener("click", () => {
+            aramaKutusu.value = cips.dataset.sorgu || "";
+            basligaGoreFiltrele();
+            aramaKutusu.focus();
+        });
+    });
+
+    const tumunuSecBtn = document.getElementById("butce-tumunu-sec");
+    const sifirlaBtn = document.getElementById("butce-sifirla");
+
+    if (tumunuSecBtn) {
+        tumunuSecBtn.addEventListener("click", () => {
+            tumIcerikler.forEach((k) => seciliButceIdleri.add(k.id));
+            butcePanosunuGuncelle();
+            basligaGoreFiltrele();
+        });
+    }
+
+    if (sifirlaBtn) {
+        sifirlaBtn.addEventListener("click", () => {
+            seciliButceIdleri.clear();
+            butcePanosunuGuncelle();
+            basligaGoreFiltrele();
+        });
+    }
 }
 
 /**
@@ -237,14 +345,14 @@ async function ekleSayfasiListesiniYukle() {
         }
         const kayitlar = await yanit.json();
         sayacElemani.textContent = String(kayitlar.length);
-        kartlariCiz(listeKapsayici, [...kayitlar].reverse());
+        kartlariCiz(listeKapsayici, [...kayitlar].reverse(), false);
     } catch (hata) {
         console.error(hata);
     }
 }
 
 /**
- * Ekle sayfasindaki form gonderimini yonetir ve yeni kaydi API uzerinden veritabanina yazar.
+ * Ekle sayfasindaki form gonderimini, hazir sablon cipslerini ve canli 3D kart onizlemesini yonetir.
  */
 function ekleSayfasiniBaslat() {
     const form = document.getElementById("icerik-ekle-formu");
@@ -252,11 +360,41 @@ function ekleSayfasiniBaslat() {
     const baslikInput = document.getElementById("baslik-input");
     const bilgiInput = document.getElementById("bilgi-input");
     const aciklamaInput = document.getElementById("aciklama-input");
+    const onizlemeKapsayici = document.getElementById("canli-kart-onizleme");
 
     if (!form || !mesajKutusu || !baslikInput || !bilgiInput || !aciklamaInput) {
         return;
     }
 
+    function canliOnizlemeyiGuncelle() {
+        if (!onizlemeKapsayici) {
+            return;
+        }
+        const ornekKayit = {
+            id: null,
+            baslik: baslikInput.value.trim() || "Örnek: Figma Professional",
+            bilgi: bilgiInput.value.trim() || "Arayüz Tasarımı · 180 ₺ / Ay",
+            aciklama:
+                aciklamaInput.value.trim() ||
+                "Sınırsız tasarım dosyası, ortak ekip kütüphaneleri ve etkileşimli prototipleme araçlarını içeren bulut aboneliği.",
+        };
+        onizlemeKapsayici.innerHTML = "";
+        onizlemeKapsayici.appendChild(kartElemaniOlustur(ornekKayit, { butceDugmesiGoster: false }));
+    }
+
+    [baslikInput, bilgiInput, aciklamaInput].forEach((alan) => {
+        alan.addEventListener("input", canliOnizlemeyiGuncelle);
+    });
+
+    document.querySelectorAll(".plan-sablon-cips").forEach((cips) => {
+        cips.addEventListener("click", () => {
+            bilgiInput.value = cips.dataset.deger || "";
+            canliOnizlemeyiGuncelle();
+            bilgiInput.focus();
+        });
+    });
+
+    canliOnizlemeyiGuncelle();
     ekleSayfasiListesiniYukle();
 
     form.addEventListener("submit", async (olay) => {
@@ -288,6 +426,7 @@ function ekleSayfasiniBaslat() {
             }
 
             form.reset();
+            canliOnizlemeyiGuncelle();
             await ekleSayfasiListesiniYukle();
             mesajKutusu.textContent = `"${sonuc.baslik}" abonelik planı başarıyla veritabanına kaydedildi.`;
             mesajKutusu.classList.add("basari");

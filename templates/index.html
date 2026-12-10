@@ -7,94 +7,131 @@
     <div class="kahraman-sol">
         <div class="etiket-ust">
             <span class="canli-nokta" aria-hidden="true"></span>
-            <span>DİJİTAL ABONELİK VE BULUT GİDER REHBERİ</span>
+            <span>DİJİTAL ABONELİK &amp; AYLIK BÜTÇE REHBERİ</span>
         </div>
 
         <h1 id="site-basligi">
-            Dijital <span class="alti-cizili-vurgu">Abonelik</span> ve Bulut Servisleri İçin Tek Merkezli Rehber
+            Aylık Dijital <span class="alti-cizili-vurgu">Aboneliklerinizi</span> ve Öğrenci İndirimlerini Yönetin
         </h1>
 
         <p class="tanitim-metni">
-            <strong>SubTrack</strong>; yazılım geliştirme, bulut depolama, medya ve üretkenlik aboneliklerini
-            öğrenci avantajları ve aylık plan detaylarıyla bir araya getirir. Tüm kayıtlar
-            <span class="alti-cizili-metin">SQLite veritabanı</span> ve
-            <span class="alti-cizili-metin">REST API mimarisi</span> üzerinden canlı sunulur.
+            Hangi dijital servise ayda ne kadar ödüyorsunuz? Öğrenci belgesiyle hangi yazılımlar ücretsiz?
+            <strong>SubTrack</strong>; müzik, bulut depolama ve geliştirici aboneliklerinin <span class="alti-cizili-metin">aylık/yıllık maliyetlerini</span>
+            tek ekranda karşılaştırmanızı, bütçenizi hesaplama simülatörüyle toplamanızı ve kendi aboneliklerinizi kaydetmenizi sağlar.
         </p>
 
         <div class="hedef-kitle-kutusu">
             <h2 class="alti-cizili-yan-baslik">Hedef Kitle</h2>
             <p>
                 SubTrack, kullandıkları dijital abonelikleri, bulut servislerini ve öğrenci indirimli yazılım
-                paketlerini tek bir merkezden karşılaştırıp takip etmek isteyen üniversite öğrencileri ve genç
-                geliştiriciler için hazırlanmıştır.
+                paketlerini tek bir merkezden karşılaştırıp aylık giderlerini kontrol altında tutmak isteyen
+                üniversite öğrencileri ve genç geliştiriciler için hazırlanmıştır.
             </p>
         </div>
 
         <div class="eylem-dugmeleri">
             <a href="{{ url_for('icerikler_sayfasi') }}" class="btn btn-birincil">
-                <span>Abonelikleri İncele</span>
+                <span>Abonelikleri &amp; Bütçeyi Hesapla</span>
                 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
             </a>
-            <a href="{{ url_for('ekle_sayfasi') }}" class="btn btn-ikincil">+ Yeni Abonelik Ekle</a>
-            <a href="{{ url_for('hakkinda_sayfasi') }}" class="alti-cizili-baglanti">Sistem Mimarisi</a>
+            <a href="{{ url_for('ekle_sayfasi') }}" class="btn btn-ikincil">+ Kendi Aboneliğini Ekle</a>
         </div>
     </div>
 
     <div class="kahraman-sag">
-        <div class="gorsel-vitrin">
+        <div class="sahne-3d-kapsayici">
+            <div class="yuzen-etiket yuzen-etiket-ust">
+                <span class="etiket-nokta-yesil"></span>
+                <span>Öğrenci İndirimi &amp; Bütçe Takibi</span>
+            </div>
             <img
-                src="{{ url_for('static', filename='img/hero-illustration.svg') }}"
-                alt="SubTrack dijital abonelik ve bulut gider gösterge paneli görseli"
-                class="kahraman-gorseli"
+                src="{{ url_for('static', filename='img/hero-3d.jpg') }}"
+                alt="3D dijital abonelik kartları, bulut servisleri ve bütçe analiz paneli"
+                class="kahraman-3d-gorsel"
             >
+            <div class="yuzen-etiket yuzen-etiket-alt">
+                <strong>SQLite + REST API</strong> &middot; Canlı Maliyet Analizi
+            </div>
         </div>
 
-        <div class="metrik-seridi">
-            <div class="istatistik-karti" aria-label="Veritabanındaki toplam içerik sayısı">
-                <span class="istatistik-sayi" id="toplam-icerik-sayisi">{{ icerik_sayisi }}</span>
-                <div class="istatistik-detay">
-                    <span class="istatistik-etiket">Kayıtlı Dijital Abonelik Planı</span>
-                    <span class="kaynak-etiketi">SQLite Veritabanı &amp; API Üzerinden Canlı Veri</span>
-                </div>
+        <div class="kpi-izgara">
+            <div class="kpi-kutu" aria-label="Veritabanındaki toplam içerik sayısı">
+                <span class="kpi-deger" id="toplam-icerik-sayisi">{{ icerik_sayisi }}</span>
+                <span class="kpi-etiket">Kayıtlı Abonelik</span>
+            </div>
+            <div class="kpi-kutu">
+                <span class="kpi-deger">{{ toplam_aylik }} ₺</span>
+                <span class="kpi-etiket">Katalog Aylık Toplamı</span>
+            </div>
+            <div class="kpi-kutu">
+                <span class="kpi-deger">{{ avantajli_sayisi }} Plan</span>
+                <span class="kpi-etiket">Öğrenci / Ücretsiz</span>
             </div>
         </div>
     </div>
 </section>
 
-<section class="ozellik-izgara" aria-label="Platform yetenekleri">
-    <article class="ozellik-karti">
-        <div class="ozellik-ikon-kutusu" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
-                <path d="M2 10H22M6 15H11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-        </div>
-        <h3><span class="alti-cizili-altbaslik">Dinamik Abonelik Verisi</span></h3>
-        <p>Servis planları HTML içine sabit gömülmez; API katmanı ve SQLite veritabanı üzerinden canlı olarak okunur ve kalıcı biçimde saklanır.</p>
-    </article>
+<section class="nasil-calisir-bolumu" aria-labelledby="nasil-baslik">
+    <div class="bolum-ortali-baslik">
+        <span class="bolum-ust-etiket">SUBTRACK NE İŞE YARAR?</span>
+        <h2 id="nasil-baslik">Üç Adımda <span class="alti-cizili-vurgu">Abonelik Kontrolü</span></h2>
+        <p>Dağınık aylık ödemeleri tek listede görün, bütçenizi simüle edin ve yeni servis planları ekleyin.</p>
+    </div>
 
-    <article class="ozellik-karti">
-        <div class="ozellik-ikon-kutusu" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-                <path d="M20 20L16.35 16.35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-        </div>
-        <h3><span class="alti-cizili-altbaslik">Anlık Servis Arama</span></h3>
-        <p>Yazdıkça çalışan, büyük/küçük harf ve kenar boşluğu duyarsız filtreleme motoruyla aradığınız dijital aboneliğe saniyeler içinde ulaşın.</p>
-    </article>
+    <div class="ozellik-izgara">
+        <article class="ozellik-karti kart-3d-yuzey">
+            <div class="ikon-3d-vitrin">
+                <img src="{{ url_for('static', filename='img/icon-3d-wallet.jpg') }}" alt="3D abonelik cüzdanı ikonu" class="ikon-3d-resim">
+                <span class="adim-numarasi">01</span>
+            </div>
+            <h3><span class="alti-cizili-altbaslik">Plan ve Ücretleri Karşılaştırın</span></h3>
+            <p>Spotify, GitHub Copilot, iCloud+ ve Vercel gibi servislerin aylık ücretlerini, yıllık karşılıklarını ve öğrenci avantajlarını tek bakışta görün.</p>
+        </article>
 
-    <article class="ozellik-karti">
-        <div class="ozellik-ikon-kutusu" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
-                <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-        </div>
-        <h3><span class="alti-cizili-altbaslik">Yeni Plan Kaydetme</span></h3>
-        <p>Kullandığınız veya öğrenci indirimi sunan yeni bulut ve yazılım aboneliklerini Ekle formuyla doğrudan veritabanına ekleyin.</p>
-    </article>
+        <article class="ozellik-karti kart-3d-yuzey">
+            <div class="ikon-3d-vitrin">
+                <img src="{{ url_for('static', filename='img/icon-3d-analytics.jpg') }}" alt="3D bütçe analiz grafiği ikonu" class="ikon-3d-resim">
+                <span class="adim-numarasi">02</span>
+            </div>
+            <h3><span class="alti-cizili-altbaslik">Aylık Bütçenizi Hesaplayın</span></h3>
+            <p>İçerikler sayfasında kullandığınız servisleri tek tıkla bütçenize ekleyerek aylık ve yıllık toplam dijital giderinizi anında simüle edin.</p>
+        </article>
+
+        <article class="ozellik-karti kart-3d-yuzey">
+            <div class="ikon-3d-vitrin">
+                <img src="{{ url_for('static', filename='img/icon-3d-cloud.jpg') }}" alt="3D bulut depolama ve yıldız rozeti ikonu" class="ikon-3d-resim">
+                <span class="adim-numarasi">03</span>
+            </div>
+            <h3><span class="alti-cizili-altbaslik">Kendi Aboneliklerinizi Kaydedin</span></h3>
+            <p>Ekle sayfasındaki canlı önizlemeli formu kullanarak takip etmek istediğiniz yeni servisleri SQLite veritabanına kalıcı olarak işleyin.</p>
+        </article>
+    </div>
 </section>
+
+{% if one_cikanlar %}
+<section class="ornek-serit-bolumu" aria-labelledby="ornek-baslik">
+    <div class="ornek-serit-ust">
+        <div>
+            <span class="bolum-ust-etiket">VERİTABANINDAN CANLI ÖRNEKLER</span>
+            <h2 id="ornek-baslik">Popüler <span class="alti-cizili-altbaslik">Öğrenci &amp; Geliştirici Planları</span></h2>
+        </div>
+        <a href="{{ url_for('icerikler_sayfasi') }}" class="alti-cizili-baglanti">Tüm Kataloğu ve Hesaplayıcıyı Aç &rarr;</a>
+    </div>
+
+    <div class="mini-ornek-izgara">
+        {% for kayit in one_cikanlar %}
+        <a href="{{ url_for('icerikler_sayfasi') }}?q={{ kayit.baslik }}" class="mini-abonelik-karti">
+            <div class="mini-kart-ust">
+                <span class="mini-servis-adi">{{ kayit.baslik }}</span>
+                <span class="mini-fiyat-etiket">{{ kayit.bilgi }}</span>
+            </div>
+            <p class="mini-kart-aciklama">{{ kayit.aciklama }}</p>
+            <span class="mini-kart-baglanti">Katalogda İncele &rarr;</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
 {% endblock %}

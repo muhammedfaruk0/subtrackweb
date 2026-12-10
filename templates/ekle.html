@@ -5,22 +5,22 @@
 {% block icerik %}
 <section class="sayfa-ust-bant">
     <div>
-        <span class="bolum-ust-etiket">VERİTABANI KAYIT MERKEZİ</span>
+        <span class="bolum-ust-etiket">VERİTABANI KAYIT VE ÖNİZLEME MERKEZİ</span>
         <h1>Yeni Dijital <span class="alti-cizili-vurgu">Abonelik Ekle</span></h1>
-        <p>Formdan gönderilen her abonelik planı API üzerinden doğrulanarak SQLite veritabanına kalıcı olarak kaydedilir.</p>
+        <p>Takip etmek istediğiniz yeni bir servisi sağdaki canlı kart önizlemesiyle hazırlayıp SQLite veritabanına kaydedin.</p>
     </div>
-    <a href="{{ url_for('icerikler_sayfasi') }}" class="alti-cizili-baglanti">Tüm Abonelikleri Gör &rarr;</a>
+    <a href="{{ url_for('icerikler_sayfasi') }}" class="alti-cizili-baglanti">Kataloğa ve Hesaplayıcıya Dön &rarr;</a>
 </section>
 
-<section class="form-bolumu" aria-labelledby="form-alt-baslik">
-    <h2 id="form-alt-baslik" class="bolum-basligi">
-        <span class="alti-cizili-altbaslik">Abonelik Planı Tanımlama Formu</span>
-    </h2>
+<div class="ekle-iki-kolon">
+    <section class="form-bolumu" aria-labelledby="form-alt-baslik">
+        <h2 id="form-alt-baslik" class="bolum-basligi">
+            <span class="alti-cizili-altbaslik">Abonelik Planı Bilgileri</span>
+        </h2>
 
-    <div id="form-mesaji" class="form-mesaji" role="alert" hidden></div>
+        <div id="form-mesaji" class="form-mesaji" role="alert" hidden></div>
 
-    <form id="icerik-ekle-formu" class="ekle-formu" novalidate>
-        <div class="form-iki-sutun">
+        <form id="icerik-ekle-formu" class="ekle-formu" novalidate>
             <div class="form-alani">
                 <label for="baslik-input" class="alan-etiketi">Başlık (Servis Adı) <span class="zorunlu-isaret">*</span></label>
                 <input
@@ -34,39 +34,57 @@
             </div>
 
             <div class="form-alani">
-                <label for="bilgi-input" class="alan-etiketi">Kategori / Plan ve Ücret Bilgisi</label>
+                <label for="bilgi-input" class="alan-etiketi">Kategori ve Aylık Ücret Bilgisi</label>
                 <input
                     type="text"
                     id="bilgi-input"
                     name="bilgi"
                     class="metin-girdisi"
-                    placeholder="Örn: Arayüz Tasarımı · Öğrenci Ücretsiz"
+                    placeholder="Örn: Arayüz Tasarımı · 180 ₺ / Ay"
                 >
+                <div class="hazir-sablon-cubugu" aria-label="Hazır kategori ve ücret şablonları">
+                    <span class="hizli-etiket">Hazır Şablon:</span>
+                    <button type="button" class="plan-sablon-cips" data-deger="Müzik & Medya · 55 ₺ / Ay">Medya · 55 ₺</button>
+                    <button type="button" class="plan-sablon-cips" data-deger="Bulut Depolama · 130 ₺ / Ay">Bulut · 130 ₺</button>
+                    <button type="button" class="plan-sablon-cips" data-deger="Yazılım Geliştirme · 350 ₺ / Ay">Yazılım · 350 ₺</button>
+                    <button type="button" class="plan-sablon-cips" data-deger="Eğitim & Tasarım · Öğrenci Ücretsiz">Öğrenci Ücretsiz</button>
+                </div>
+            </div>
+
+            <div class="form-alani">
+                <label for="aciklama-input" class="alan-etiketi">Açıklama (Paket Kapsamı) <span class="zorunlu-isaret">*</span></label>
+                <textarea
+                    id="aciklama-input"
+                    name="aciklama"
+                    class="metin-girdisi metin-alani"
+                    rows="3"
+                    placeholder="Aboneliğin sunduğu depolama/kullanım özelliklerini ve öğrenci avantajlarını yazın..."
+                ></textarea>
+            </div>
+
+            <div class="form-eylem">
+                <button type="submit" id="kaydet-btn" class="btn btn-birincil">Veritabanına Kaydet</button>
+                <a href="{{ url_for('icerikler_sayfasi') }}" class="btn btn-ikincil">İçerikler Sayfasına Git</a>
+            </div>
+        </form>
+    </section>
+
+    <aside class="onizleme-paneli" aria-label="Canlı abonelik kartı önizlemesi">
+        <div class="onizleme-ust">
+            <img src="{{ url_for('static', filename='img/icon-3d-wallet.jpg') }}" alt="3D kart önizleme ikonu" class="onizleme-3d-ikon">
+            <div>
+                <span class="bolum-ust-etiket">CANLI KART ÖNİZLEMESİ</span>
+                <h3>Katalogda Nasıl Görünecek?</h3>
             </div>
         </div>
-
-        <div class="form-alani">
-            <label for="aciklama-input" class="alan-etiketi">Açıklama (Paket Kapsamı) <span class="zorunlu-isaret">*</span></label>
-            <textarea
-                id="aciklama-input"
-                name="aciklama"
-                class="metin-girdisi metin-alani"
-                rows="3"
-                placeholder="Aboneliğin sunduğu özellikleri, depolama/kullanım limitlerini veya öğrenci avantajını yazın..."
-            ></textarea>
-        </div>
-
-        <div class="form-eylem">
-            <button type="submit" id="kaydet-btn" class="btn btn-birincil">Veritabanına Kaydet</button>
-            <a href="{{ url_for('icerikler_sayfasi') }}" class="btn btn-ikincil">İçerikler Sayfasına Git</a>
-        </div>
-    </form>
-</section>
+        <div id="canli-kart-onizleme"></div>
+    </aside>
+</div>
 
 <section class="son-kayitlar-bolumu" aria-labelledby="kayitli-liste-baslik">
     <div class="bolum-ust-satir">
         <h2 id="kayitli-liste-baslik" class="bolum-basligi">
-            <span class="alti-cizili-altbaslik">Kayıtlı Abonelikler</span> (<span id="ekle-sayac">0</span>)
+            <span class="alti-cizili-altbaslik">Veritabanındaki Kayıtlı Abonelikler</span> (<span id="ekle-sayac">0</span>)
         </h2>
     </div>
     <div id="ekle-kart-listesi" class="kart-izgara"></div>

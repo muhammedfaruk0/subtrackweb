@@ -5,11 +5,42 @@
 {% block icerik %}
 <section class="sayfa-ust-bant">
     <div>
-        <span class="bolum-ust-etiket">DOĞRULANMIŞ SERVİS VE PLAN ENVANTERİ</span>
+        <span class="bolum-ust-etiket">ABONELİK REHBERİ VE MALİYET SİMÜLATÖRÜ</span>
         <h1>Dijital <span class="alti-cizili-vurgu">Abonelik Kataloğu</span></h1>
-        <p>Veritabanından canlı çekilen abonelik planlarını inceleyin veya servis adına göre anlık filtreleme yapın.</p>
+        <p>Servisleri başlığa göre filtreleyin ve kartlardaki <strong>Bütçeme Ekle</strong> düğmesiyle aylık toplam giderinizi hesaplayın.</p>
     </div>
     <a href="{{ url_for('ekle_sayfasi') }}" class="btn btn-birincil">+ Yeni Abonelik Ekle</a>
+</section>
+
+<section class="butce-hesaplayici-bant" aria-label="Kişisel aylık abonelik bütçe hesaplayıcısı">
+    <div class="butce-sol">
+        <img src="{{ url_for('static', filename='img/icon-3d-analytics.jpg') }}" alt="3D bütçe hesaplayıcı ikonu" class="butce-3d-ikon">
+        <div>
+            <span class="bolum-ust-etiket">ETKİLEŞİMLİ AYLIK GİDER SİMÜLATÖRÜ</span>
+            <h2 class="butce-baslik">Seçili Abonelik Bütçeniz</h2>
+            <p class="butce-aciklama">Aşağıdaki kartlardan kullandığınız servisleri seçerek toplam maliyetinizi görün.</p>
+        </div>
+    </div>
+
+    <div class="butce-metrikler">
+        <div class="butce-kutu">
+            <span class="butce-etiket">Seçili Servis</span>
+            <strong id="butce-secili-adet" class="butce-sayi">0</strong>
+        </div>
+        <div class="butce-kutu vurgu">
+            <span class="butce-etiket">Aylık Toplam</span>
+            <strong id="butce-aylik-tutar" class="butce-sayi">0 ₺</strong>
+        </div>
+        <div class="butce-kutu">
+            <span class="butce-etiket">Yıllık Karşılığı</span>
+            <strong id="butce-yillik-tutar" class="butce-sayi">0 ₺</strong>
+        </div>
+    </div>
+
+    <div class="butce-eylemler">
+        <button type="button" id="butce-tumunu-sec" class="cips-dugme">Tümünü Seç</button>
+        <button type="button" id="butce-sifirla" class="cips-dugme">Sıfırla</button>
+    </div>
 </section>
 
 <section class="arama-paneli" aria-label="İçerik arama ve filtreleme">
@@ -26,7 +57,7 @@
                     id="arama-kutusu"
                     name="arama"
                     class="metin-girdisi ikonlu-girdi"
-                    placeholder="Örn: Spotify, GitHub, iCloud, Vercel..."
+                    placeholder="Servis adı yazın (örn: Spotify, GitHub, iCloud, Vercel...)"
                     autocomplete="off"
                 >
             </div>
@@ -34,6 +65,15 @@
         <div class="arama-dugme-grubu">
             <button type="button" id="temizle-btn" class="btn btn-ikincil">Temizle</button>
         </div>
+    </div>
+
+    <div class="hizli-arama-cubugu" aria-label="Hızlı başlık filtreleri">
+        <span class="hizli-etiket">Hızlı Ara:</span>
+        <button type="button" class="hizli-arama-cips" data-sorgu="Spotify">Spotify</button>
+        <button type="button" class="hizli-arama-cips" data-sorgu="GitHub">GitHub</button>
+        <button type="button" class="hizli-arama-cips" data-sorgu="iCloud">iCloud</button>
+        <button type="button" class="hizli-arama-cips" data-sorgu="YouTube">YouTube</button>
+        <button type="button" class="hizli-arama-cips" data-sorgu="Notion">Notion</button>
     </div>
 
     <div class="arama-bilgi-cubugu">

@@ -5,50 +5,57 @@
 {% block icerik %}
 <section class="sayfa-ust-bant">
     <div>
-        <span class="bolum-ust-etiket">PLATFORM VİZYONU &amp; MİMARİ</span>
+        <span class="bolum-ust-etiket">PROJE AMACI &amp; SİSTEM MİMARİSİ</span>
         <h1>SubTrack <span class="alti-cizili-vurgu">Hakkında</span></h1>
-        <p>Konuyu seçme gerekçemiz, hedef kitleye sağladığımız finansal farkındalık ve sistem mimarisi.</p>
+        <p>Dijital abonelik ekonomisinde öğrencilerin ve geliştiricilerin bütçe takibini kolaylaştıran dinamik web platformu.</p>
     </div>
-    <a href="{{ url_for('icerikler_sayfasi') }}" class="btn btn-birincil">Aboneliklere Geç &rarr;</a>
+    <a href="{{ url_for('icerikler_sayfasi') }}" class="btn btn-birincil">Abonelikleri İncele &rarr;</a>
 </section>
 
 <section class="hakkinda-izgara">
-    <article class="bilgi-karti tam-genislik mimari-vitrin-karti">
-        <h2><span class="alti-cizili-altbaslik">Sistem Mimarisi ve Veri Akışı</span></h2>
+    <article class="bilgi-karti kart-3d-yuzey">
+        <div class="hakkinda-ikon-baslik">
+            <img src="{{ url_for('static', filename='img/icon-3d-wallet.jpg') }}" alt="3D abonelik kartları ikonu" class="hakkinda-3d-ikon">
+            <h2><span class="alti-cizili-altbaslik">Konuyu Seçme Gerekçesi</span></h2>
+        </div>
         <p>
-            <strong>SubTrack</strong>, ön yüzde semantik HTML5, ortak <code>style.css</code> tasarım katmanı
+            Günümüzde yazılım geliştirme araçlarından bulut depolamaya, eğitim videolarından müzik servislerine kadar
+            pek çok dijital ihtiyaç aylık aboneliklerle karşılanmaktadır. Küçük görünen aylık ödemeler birleştiğinde
+            ciddi bir yıllık maliyet oluştururken, birçok öğrenci üniversite e-postasıyla ücretsiz veya %50 indirimli
+            kullanabileceği planları gözden kaçırmaktadır.
+        </p>
+        <p>
+            <strong>SubTrack</strong>, popüler dijital servislerin güncel planlarını ve maliyetlerini anlaşılır,
+            aranabilir ve hesaplanabilir bir yapıda sunmak için geliştirilmiştir.
+        </p>
+    </article>
+
+    <article class="bilgi-karti kart-3d-yuzey">
+        <div class="hakkinda-ikon-baslik">
+            <img src="{{ url_for('static', filename='img/icon-3d-cloud.jpg') }}" alt="3D bulut servisi ikonu" class="hakkinda-3d-ikon">
+            <h2><span class="alti-cizili-altbaslik">Ziyaretçiye Nasıl Yardımcı Olur?</span></h2>
+        </div>
+        <ul class="madde-listesi">
+            <li><strong>Aylık ve Yıllık Maliyet Netliği:</strong> Her kartta servisin kategorisi, aylık ücreti ve otomatik hesaplanan yıllık maliyeti açıkça gösterilir.</li>
+            <li><strong>Canlı Bütçe Simülatörü:</strong> Ziyaretçi kullandığı abonelikleri seçerek aylık ve yıllık toplam giderini tek ekranda toplayabilir.</li>
+            <li><strong>Anlık Başlık Arama:</strong> Arama kutusuna servis adı yazıldıkça sayfa yenilenmeden sonuçlar ve sayaç anında güncellenir.</li>
+            <li><strong>Kalıcı Yeni Kayıt:</strong> Ekle sayfasındaki canlı önizlemeli formla yeni servisler SQLite veritabanına kalıcı olarak eklenir.</li>
+        </ul>
+    </article>
+
+    <article class="bilgi-karti tam-genislik mimari-vitrin-karti">
+        <h2><span class="alti-cizili-altbaslik">Teknik Mimari ve Veri Akışı</span></h2>
+        <p>
+            <strong>SubTrack</strong>, ön yüzde semantik HTML5, ortak <code>style.css</code> tasarım sistemi
             ve Fetch API tabanlı JavaScript; arka yüzde ise <strong>Python + Flask</strong> ve
-            <strong>SQLite</strong> veritabanı mimarisiyle çalışan dinamik bir abonelik rehberi uygulamasıdır.
+            <strong>SQLite</strong> veritabanı mimarisiyle çalışır. İçerikler sayfa koduna gömülmez; API üzerinden
+            dinamik okunur ve yazılır.
         </p>
         <img
             src="{{ url_for('static', filename='img/about-architecture.svg') }}"
             alt="Tarayıcı, Flask Sunucusu ve SQLite veri akışı şeması"
             class="mimari-gorseli"
         >
-    </article>
-
-    <article class="bilgi-karti">
-        <h2><span class="alti-cizili-altbaslik">Konuyu Seçme Gerekçesi</span></h2>
-        <p>
-            Günümüzde yazılım araçlarından bulut depolamaya, eğitim platformlarından müzik servislerine kadar
-            neredeyse tüm dijital hizmetler aylık abonelik modeliyle sunulmaktadır. Ancak öğrenciler çoğu zaman
-            hangi serviste öğrenci indirimi veya ücretsiz akademik plan bulunduğunu gözden kaçırmakta ve dağınık
-            abonelik giderlerini takip etmekte zorlanmaktadır.
-        </p>
-        <p>
-            <strong>SubTrack</strong>, en sık kullanılan dijital abonelik ve bulut paketlerini anlaşılır maliyet
-            ve kapsam bilgileriyle tek bir aranabilir merkezde toplamak amacıyla geliştirilmiştir.
-        </p>
-    </article>
-
-    <article class="bilgi-karti">
-        <h2><span class="alti-cizili-altbaslik">Ziyaretçiye Nasıl Yardımcı Olur?</span></h2>
-        <ul class="madde-listesi">
-            <li><strong>Şeffaf Plan Karşılaştırması:</strong> Her kartta servisin adı, kategorisi, aylık ücret/plan etiketi ve paket kapsamı net biçimde sunulur.</li>
-            <li><strong>Anlık Başlık Filtreleme:</strong> Ziyaretçi arama kutusuna servis adını yazdıkça sayfa yenilenmeden eşleşen abonelikler anında listelenir.</li>
-            <li><strong>Kişisel Liste Genişletme:</strong> Ziyaretçiler Ekle formu aracılığıyla kendi kullandıkları yeni abonelik paketlerini veritabanına kalıcı olarak kaydedebilir.</li>
-            <li><strong>Mobil ve Klavye Dostu Erişim:</strong> 390 px mobil ekranlardan masaüstüne kadar sıfır yatay taşma ve görünür klavye odağı sağlar.</li>
-        </ul>
     </article>
 </section>
 {% endblock %}

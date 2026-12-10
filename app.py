@@ -4,6 +4,7 @@ from contextlib import closing
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 from typing import Any
 from urllib import error as url_error
@@ -15,6 +16,7 @@ from seed import BASLANGIC_ICERIKLERI
 
 VARSAYILAN_API_SERVISI = "http://127.0.0.1:5001/api/abonelikler"
 MAKSIMUM_BASLIK_UZUNLUGU = 200
+FIYAT_DESENI = re.compile(r"(\d+)\s*(?:₺|TL|tl)")
 
 
 def baglanti_ac(veritabani_yolu: str) -> sqlite3.Connection:
@@ -63,6 +65,30 @@ def satir_sozluge_cevir(satir: sqlite3.Row | dict[str, Any]) -> dict[str, Any]:
         "aciklama": satir["aciklama"],
         "bilgi": satir["bilgi"] or "",
         "olusturma": satir["olusturma"],
+    }
+
+
+def katalog_ozeti_hesapla(kayitlar: list[dict[str, Any]]) -> dict[str, int]:
+    """Ana sayfa gostergeleri icin toplam aylik tutar ve ogrenci avantaji sayisini hesaplar."""
+    toplam_aylik = 0
+    avantajli_sayisi = 0
+
+    for kayit in kayitlar:
+        bilgi = str(kayit.get("bilgi") or "")
+        aciklama = str(kayit.get("aciklama") or "")
+        baslik = str(kayit.get("baslik") or "")
+        birlesik = f"{baslik} {bilgi} {aciklama}".lower()
+
+        eslesme = FIYAT_DESENI.search(bilgi)
+        if eslesme:
+            toplam_aylik += int(eslesme.group(1))
+
+        if any(kelime in birlesik for kelime in ("öğrenci", "ogrenci", "ücretsiz", "ucretsiz", "eğitim", "akademik")):
+            avantajli_sayisi += 1
+
+    return {
+        "toplam_aylik": toplam_aylik,
+        "avantajli_sayisi": avantajli_sayisi,
     }
 
 
@@ -227,10 +253,14 @@ def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     @app.get("/")
     def ana_sayfa():
         kayitlar = tum_icerikleri_getir(app)
+        ozet = katalog_ozeti_hesapla(kayitlar)
         return render_template(
             "index.html",
             aktif_sayfa="ana_sayfa",
             icerik_sayisi=len(kayitlar),
+            toplam_aylik=ozet["toplam_aylik"],
+            avantajli_sayisi=ozet["avantajli_sayisi"],
+            one_cikanlar=kayitlar[:3],
         )
 
     @app.get("/icerikler")
