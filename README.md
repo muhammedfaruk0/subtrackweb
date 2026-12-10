@@ -6,7 +6,7 @@
 
 > **Hedef Kitle:** SubTrack, kullandıkları dijital abonelikleri, bulut servislerini ve öğrenci indirimli yazılım paketlerini tek bir merkezden karşılaştırıp takip etmek isteyen üniversite öğrencileri ve genç geliştiriciler için hazırlanmıştır.
 
-- **GitHub Repository:** https://github.com/muhammedfaruk0/aiguideweb
+- **GitHub Repository:** https://github.com/muhammedfaruk0/subtrackweb
 
 ---
 
